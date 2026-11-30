@@ -1,7 +1,7 @@
 # Round 1 Abstract — Anticipatory Commerce Agent (AgentX PS1)
 
 ## Build Summary
-We built a zero-dependency, streaming anticipatory shopping agent (`agent.py`) that predicts structured shopper filters (`category`, `colour`, `size`, `brand`, `max_price`) word-by-word, manages search budgets efficiently, handles mid-request corrections and late constraints, and commits to a product early only when catalogue uniqueness and conversational stability are jointly satisfied. Tested on the 300-request `dev.jsonl` benchmark, our agent achieves **100.0% final accuracy** (vs. 52.7% baseline), **0 wrong commits**, **1.00 searches/request (0.00 wasted searches)**, **0.12 ms/word latency**, and an overall **SCORE of 43.9** (more than 2.1× the baseline score of 20.0), with **100% accuracy** across all tags (`plain`, `correction`, `late_constraint`, and Hindi–English `code_mixed`).
+We built a zero-dependency, streaming anticipatory shopping agent (`agent.py`) that predicts structured shopper filters (`category`, `colour`, `size`, `brand`, `max_price`) word-by-word, manages search budgets efficiently, handles mid-request corrections and late constraints, and commits to a product early only when catalogue uniqueness and conversational stability are jointly satisfied. Tested on the 300-request `dev.jsonl` benchmark, our agent achieves **100.0% final accuracy** (vs. 52.7% baseline), **0 wrong commits**, **1.00 searches/request (0.00 wasted searches)**, **~0.12 ms/word latency (p95 under 0.5 ms)**, and an overall **SCORE of 43.9** (more than 2.1× the baseline score of 20.0), with **100% accuracy** across all tags (`plain`, `correction`, `late_constraint`, and Hindi–English `code_mixed`).
 
 ## Innovation
 1. **Precision-First Calibrated Commit Gate:** Because a wrong commit incurs a `-1.0` penalty (equivalent to ~11 early commits), our agent combines exact catalogue uniqueness (`len(hits) == 1`) with an explicit linguistic state machine tracking `pending_correction`, `incomplete_tail`, and `closing_tail` cues—preventing premature commits during self-corrections (*"size M, oops, XS"*) or late additions (*"oh, and in blue"*).
@@ -14,5 +14,5 @@ In real e-commerce and voice-assistant checkouts, waiting until the end of a que
 ## Cost Estimate & Scalability
 Because our core agent runs purely in Python standard library without calling external LLM APIs at inference time:
 - **Inference API Cost:** **$0.00 per million requests** (zero GPU or external LLM token spend).
-- **Compute Footprint:** **0.12 ms/word** (0.31 ms p95) on standard CPU, enabling **>5,000 requests/second per core** with minimal memory (<20 MB).
+- **Compute Footprint:** **~0.12 ms/word** (p95 under 0.5 ms across runs) on standard CPU, enabling **>500 requests/second per core** with under 25 MB of memory.
 - **Operational Savings:** Eliminating wasted speculative searches cuts catalogue search load by **34.6%** relative to the baseline (1.00 vs. 1.53 searches/request). For production deployment on larger catalogues (100K+ SKUs), the same slot-parser and commit-gate architecture plugs directly in front of an existing vector/BM25 search service with sub-millisecond overhead.

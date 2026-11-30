@@ -44,7 +44,7 @@ Word Stream (w_1, w_2, ..., w_t)
 | **Wrong Commits** | 0 | **0** |
 | **Earliness** | 0.0% (0.00 words) | **6.5% (0.93 words)** |
 | **Searches / Request** | 1.53 (wasted 0.53) | **1.00 (wasted 0.00)** |
-| **Latency** | 0.00 ms/word | **0.12 ms/word** (p95: 0.31 ms) |
+| **Latency** | 0.00 ms/word | **~0.12 ms/word** (p95 ≤ 0.42 ms) |
 | **Overall SCORE** | 20.0 | **43.9** |
 
 Tag breakdown: `plain` **44.4** (1.000 acc), `correction` **43.6** (1.000 acc), `late_constraint` **43.0** (1.000 acc), `code_mixed` **42.9** (1.000 acc).

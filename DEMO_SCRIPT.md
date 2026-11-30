@@ -133,7 +133,7 @@
 >
 > "Under the hood, AgentX runs in pure Python standard library with zero external LLM API calls, zero GPU dependencies, and an inference latency of just 0.12 milliseconds per word.
 > 
-> That allows more than 5,000 requests per second on a single CPU core.
+> That allows more than 500 requests per second on a single CPU core.
 > 
 > This is anticipatory commerce: the speed of an instant search, the precision of a database, and the warmth of a shopkeeper who finishes your sentence.
 > 
