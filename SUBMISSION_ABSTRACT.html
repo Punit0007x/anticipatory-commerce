@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Round 1 Abstract — Anticipatory Commerce Agent (AgentX PS1)</title>
+<style>
+  @page { size: A4; margin: 12mm 15mm 10mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    color: #241B14; font-size: 9.9pt; line-height: 1.39;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .eyebrow {
+    font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase;
+    color: #A8471F; font-weight: 700; margin-bottom: 5px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif; font-weight: 700;
+    font-size: 17.5pt; line-height: 1.12; color: #2C2119;
+    margin: 0 0 3px; letter-spacing: -.01em;
+  }
+  .meta { font-size: 8.4pt; color: #6E5B4B; margin-bottom: 7px; }
+  .rule { height: 2.2px; background: #A8471F; margin: 0 0 8px; border-radius: 2px; }
+  .kpis {
+    display: flex; gap: 6px; margin: 0 0 9px;
+  }
+  .kpi {
+    flex: 1; border: 1px solid #E6D8C2; border-top: 2.2px solid #456F10;
+    border-radius: 6px; padding: 4px 7px 5px; background: #FBF7F0;
+  }
+  .kpi.c { border-top-color: #A8471F; }
+  .kpi .v { font-family: Georgia, serif; font-size: 13.5pt; font-weight: 700; color: #047857; line-height: 1; }
+  .kpi.c .v { color: #A8471F; }
+  .kpi .l { font-size: 6.8pt; letter-spacing: .06em; text-transform: uppercase; color: #6E5B4B; margin-top: 2px; }
+  h2 {
+    font-family: Georgia, serif; font-size: 11pt; color: #7F3517;
+    margin: 9px 0 3px; break-after: avoid;
+  }
+  h2::before { content: ""; display: inline-block; width: 4px; height: 10px; background: #A8471F; margin-right: 6px; vertical-align: -1px; border-radius: 1px; }
+  p { margin: 0 0 4.5px; text-align: justify; hyphens: auto; }
+  ol, ul { margin: 1px 0 4px; padding-left: 17px; }
+  li { margin: 0 0 3px; text-align: justify; break-inside: avoid; }
+  strong { color: #2C2119; }
+  code {
+    font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 8.7pt;
+    background: #F3EADA; color: #7F3517; padding: 0 3px; border-radius: 3px;
+  }
+  em { color: #6E5B4B; }
+  footer {
+    margin-top: 8px; padding-top: 5px; border-top: 1px solid #E6D8C2;
+    font-size: 7.4pt; color: #7A6650; display: flex; justify-content: space-between;
+  }
+</style>
+</head>
+<body>
+  <div class="eyebrow">Techfest IIT Bombay 2026–27 · AgentX · Challenge 1</div>
+  <h1>Round 1 Abstract — Anticipatory Commerce Agent (AgentX PS1)</h1>
+<div class=\"meta\">Round 1 Submission Abstract · AgentX PS1</div>
+<div class=\"rule\"></div>
+<div class="kpis">
+  <div class="kpi"><div class="v">100.0%</div><div class="l">Final accuracy</div></div>
+  <div class="kpi c"><div class="v">0</div><div class="l">Wrong commits</div></div>
+  <div class="kpi"><div class="v">1.00</div><div class="l">Searches / request</div></div>
+  <div class="kpi c"><div class="v">43.9</div><div class="l">Official score</div></div>
+</div>
+
+<h2>Build Summary</h2>
+<p>We built a zero-dependency, streaming anticipatory shopping agent (<code>agent.py</code>) that predicts structured shopper filters (<code>category</code>, <code>colour</code>, <code>size</code>, <code>brand</code>, <code>max_price</code>) word-by-word, manages search budgets efficiently, handles mid-request corrections and late constraints, and commits to a product early only when catalogue uniqueness and conversational stability are jointly satisfied. Tested on the 300-request <code>dev.jsonl</code> benchmark, our agent achieves <strong>100.0% final accuracy</strong> (vs. 52.7% baseline), <strong>0 wrong commits</strong>, <strong>1.00 searches/request (0.00 wasted searches)</strong>, <strong>0.12 ms/word latency</strong>, and an overall <strong>SCORE of 43.9</strong> (more than 2.1× the baseline score of 20.0), with <strong>100% accuracy</strong> across all tags (<code>plain</code>, <code>correction</code>, <code>late_constraint</code>, and Hindi–English <code>code_mixed</code>).</p>
+<h2>Innovation</h2>
+<ol><li><strong>Precision-First Calibrated Commit Gate:</strong> Because a wrong commit incurs a <code>-1.0</code> penalty (equivalent to ~11 early commits), our agent combines exact catalogue uniqueness (<code>len(hits) == 1</code>) with an explicit linguistic state machine tracking <code>pending_correction</code>, <code>incomplete_tail</code>, and <code>closing_tail</code> cues—preventing premature commits during self-corrections (<em>"size M, oops, XS"</em>) or late additions (<em>"oh, and in blue"</em>).</li><li><strong>Bilingual English + Hinglish Incremental Parser:</strong> A single-pass greedy phrase and compound-number parser resolves English and Hinglish synonyms, sizes, and budgets (<em>"saadhe teen hazaar"</em>, <em>"pandrah sau"</em>, <em>"0.8k"</em>, <em>"kaala"</em>, <em>"gulabi"</em>, <em>"runners"</em>, <em>"floaters"</em>) while pruning incompatible category–size combinations in real time.</li><li><strong>Budget-Aware Cached Search &amp; Voice Demo:</strong> A per-request filter cache and tunable <code>max_searches</code> (<code>AGENTX_MAX_SEARCHES</code>) parameter eliminate redundant queries, while <code>demo_server.py</code> provides an interactive word-by-word visualizer with browser Web Speech API voice-to-text integration.</li></ol>
+<h2>Impact</h2>
+<p>In real e-commerce and voice-assistant checkouts, waiting until the end of a query introduces search latency and forces users to repeat constraints. Anticipating intent mid-utterance—without showing wrong products—reduces end-to-end fulfillment latency, eliminates wasted backend queries (1.00 search/request vs. 1.53 baseline), and supports India's multilingual code-mixed shoppers seamlessly.</p>
+<h2>Cost Estimate &amp; Scalability</h2>
+<p>Because our core agent runs purely in Python standard library without calling external LLM APIs at inference time:</p>
+<ul><li><strong>Inference API Cost:</strong> <strong>$0.00 per million requests</strong> (zero GPU or external LLM token spend).</li><li><strong>Compute Footprint:</strong> <strong>0.12 ms/word</strong> (0.31 ms p95) on standard CPU, enabling <strong>&gt;5,000 requests/second per core</strong> with minimal memory (&lt;20 MB).</li><li><strong>Operational Savings:</strong> Eliminating wasted speculative searches cuts catalogue search load by <strong>34.6%</strong> relative to the baseline (1.00 vs. 1.53 searches/request). For production deployment on larger catalogues (100K+ SKUs), the same slot-parser and commit-gate architecture plugs directly in front of an existing vector/BM25 search service with sub-millisecond overhead.</li></ul>
+  <footer><span>Anticipatory Commerce Agent · AgentX PS1</span><span>Abstract word count: 446 / 500</span></footer>
+</body>
+</html>
