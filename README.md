@@ -1,7 +1,6 @@
 # Anticipatory Commerce: starter kit
 
 Techfest, IIT Bombay 2026–27, Problem Statement 1.
-
 A shopping request arrives one word at a time: *"black running shoes, size nine, under two
 thousand…"*. Build an agent that predicts the shopper's filters from the words so far, searches
 early, and commits to the right product as soon as it is safe to, without ever committing to a
@@ -118,3 +117,6 @@ and may be tuned before the competition opens; the script is the source of truth
 
 Per the competition rules: an abstract (max 500 words), a 3-minute demo video, and your code
 repository with its outputs on `dev.jsonl` (`--log`).
+
+
+XJT643
